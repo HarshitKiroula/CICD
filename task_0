@@ -1,0 +1,5 @@
+# CI/CD Pipeline Setup
+
+- [x] Review existing files ([Jenkinsfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Jenkinsfile), [pom.xml](file:///c:/Users/harsh/OneDrive/Desktop/CICD/pom.xml), [Dockerfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Dockerfile), [k8s/deployment.yaml](file:///c:/Users/harsh/OneDrive/Desktop/CICD/k8s/deployment.yaml), [DemoApplication.java](file:///c:/Users/harsh/OneDrive/Desktop/CICD/src/main/java/com/example/demo/DemoApplication.java)).
+- [ ] Update placeholders in [Jenkinsfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Jenkinsfile) (e.g., `IMAGE_NAME`, `DOCKER_REGISTRY_CREDENTIALS`, `KUBECONFIG_CREDENTIALS_ID`) with user-provided values.
+- [ ] Verify execution in Jenkins.

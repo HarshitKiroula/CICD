@@ -1,0 +1,33 @@
+# CI/CD Pipeline Configuration Planner
+
+The pipeline files ([Jenkinsfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Jenkinsfile), [Dockerfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Dockerfile), [pom.xml](file:///c:/Users/harsh/OneDrive/Desktop/CICD/pom.xml), [k8s/deployment.yaml](file:///c:/Users/harsh/OneDrive/Desktop/CICD/k8s/deployment.yaml), and Java source code) are already well-structured for building and deploying a Java Spring Boot application to Kubernetes. 
+
+The Java application exposes a `/health` endpoint as expected by the Kubernetes liveness and readiness probes, and the [Dockerfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Dockerfile) matches the Maven build output.
+
+However, to make this fully functional for your environment, a few placeholders in the [Jenkinsfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Jenkinsfile) need to be updated.
+
+## User Review Required
+
+Please provide the following information so we can update the [Jenkinsfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Jenkinsfile) for your environment:
+1. **Docker Image Name**: What is your Docker Hub username (or registry) and repository name? (Currently set to `your-org/your-app`).
+2. **Docker Credentials ID**: Have you created a credential in Jenkins for your Docker registry, and if so, what is its ID? (Currently set to `docker-registry-creds`).
+3. **Kubeconfig Credentials ID**: Have you created a credential in Jenkins for your Kubernetes cluster, and if so, what is its ID? (Currently set to `kubeconfig-creds`).
+
+## Proposed Changes
+
+### [Jenkinsfile](file:///c:/Users/harsh/OneDrive/Desktop/CICD/Jenkinsfile)
+- Update `IMAGE_NAME` to your actual Docker image repository.
+- Update `DOCKER_REGISTRY_CREDENTIALS` to your Docker registry credentials ID in Jenkins.
+- Update `KUBECONFIG_CREDENTIALS_ID` to your Kubernetes credentials ID in Jenkins.
+
+## Verification Plan
+
+### Manual Verification
+1. Push the updated files to your GitHub repository.
+2. Trigger the Jenkins pipeline job.
+3. Monitor the Jenkins logs to verify:
+   - Successful checkout.
+   - Successful Maven build (`app.jar` created).
+   - Successful Docker image build and push.
+   - Successful Kubernetes deployment using `kubectl apply`.
+4. Run `kubectl get svc my-app-service` in your cluster to get the LoadBalancer IP, and verify the application is accessible.
